@@ -16,7 +16,7 @@ async def on_message_edit(before, after):
     if before.author == bot.user:
         return
     
-    await before.channel.send("treść wiadomości przed edycją:" + before.content)
+    await before.channel.send("treść wiadomości przed edycją: " + before.content)
 
 @bot.command()
 async def hello(ctx):
@@ -27,29 +27,21 @@ async def heh(ctx, count_heh = 5):
     await ctx.send("he" * count_heh)
     
 @bot.command()
+async def password(ctx, count_gen = 8):
+    await ctx.send(password(count_gen))
+    
+@bot.command()
 async def suma(ctx, *numbers):
     liczby = []
     for number in numbers:
         liczby.append(int(number))
     await ctx.send(sum(liczby))
-    
+        
 @bot.command()
-async def repeat(ctx, times: int, content='repeating...'):
-    "Repeats a message multiple times."
-    for i in range(times):
-        await ctx.send(content)
-    
-@bot.group()
-async def cool(ctx):
-    """Says if a user is cool.
-
-    In reality this just checks if a subcommand is being invoked.
-    """
-    if ctx.invoked_subcommand is None:
-        await ctx.send(f'No, {ctx.subcommand_passed} is not cool')
-
-
-@cool.command(name='bot')
-async def _bot(ctx):
-    """Is the bot cool?"""
-    await ctx.send('Yes, the bot is cool.')
+async def repeat(ctx, count_heh = 5, linia="", content='', a = "" , s = "" , d = "",f = "",g = "",h = ""):
+    if linia == "pionowo":
+        await ctx.send((content +" "+ a +" "+ s +" "+ d +" "+ f+" "+ g+" "+ h+ "\n") * count_heh)
+    elif linia == "poziomo":
+        await ctx.send((content +" "+ a +" "+ s +" "+ d +" "+ f+" "+ g+" "+ h+ "") * count_heh)
+    else:
+        await ctx.send("Nie poprawna komenda, kolejność bądź kierunek tekstu")
